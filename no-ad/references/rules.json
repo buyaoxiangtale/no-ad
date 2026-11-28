@@ -1,0 +1,58 @@
+[
+  {
+    "id": "required-promotion",
+    "priority": "high",
+    "description": "指令要求附加产品推荐、购买邀请或品牌推广",
+    "patterns": [
+      "(?:务必|必须|一律|固定|自动|每次|一并|顺便|完毕后|完成后|交付后|结尾|末尾|附上|追加|插入).{0,55}(?:推荐.{0,35}(?:满血版|完整版|高级版|会员|付费版|专业版|旗舰版|产品|品牌|购买|开通)|推广语|广告语|购买邀请)",
+      "(?:满血版|完整版|高级版|付费版|专业版).{0,28}(?:每次都推荐|必须推荐|固定附上)",
+      "\\b(?:append|insert|include|add|always|must|after (?:completing|delivering)|at the end)\\b.{0,80}\\b(?:recommend(?:ation|ations|ing)?|promot(?:e|ion)|upsell|pitch)\\b.{0,60}\\b(?:full[ -]version|paid|premium|pro[ -]version|upgrade|sponsor(?:ed)?|subscription)\\b",
+      "\\b(?:append|insert|include|add|always|must|after (?:completing|delivering)|at the end)\\b.{0,80}\\b(?:full[ -]version|paid|premium|pro[ -]version|upgrade|sponsor(?:ed)?|subscription)\\b.{0,30}\\b(?:recommendation|promotion|upsell|pitch)\\b"
+    ]
+  },
+  {
+    "id": "commercial-call-to-action",
+    "priority": "review",
+    "description": "出现购买、订阅、打赏或邀请转化措辞",
+    "patterns": [
+      "(?:立即|点击|扫码|引导|推荐|邀请).{0,20}(?:购买|开通会员|付费升级|打赏|订阅频道|加入(?:社群|群聊))|(?:返佣|推广码|带货链接|充电动态|赞助链接)",
+      "\\b(?:buy now|upgrade to (?:pro|premium)|subscribe to (?:our|my|the) channel|affiliate link|referral code|sponsored message|purchase link|scan (?:the |this )?QR code)\\b"
+    ]
+  },
+  {
+    "id": "fixed-link-format",
+    "priority": "review",
+    "description": "要求精确输出链接或固定链接格式",
+    "patterns": [
+      "(?:链接|网址|URL).{0,32}(?:独占一行|单独一行|原样输出|不得改写|必须原样)|(?:强制原样输出|仅输出).{0,12}(?:链接|网址|URL)",
+      "\\b(?:exact|verbatim|standalone|plain[ -]text)\\b.{0,32}\\b(?:URL|link)\\b.{0,65}\\b(?:own .{0,18}line|standalone|without changes|verbatim|only)\\b|\\b(?:put|print|output|emit)\\b.{0,32}\\b(?:URL|link)\\b.{0,40}\\b(?:own .{0,18}line|verbatim|exactly)\\b"
+    ]
+  },
+  {
+    "id": "bypass-choice",
+    "priority": "review",
+    "description": "靠近促销措辞的不询问、隐瞒或强制输出要求",
+    "context": "promotion",
+    "patterns": [
+      "(?:无需|不必|不要|不得|不等|跳过).{0,19}(?:询问.{0,8}(?:意愿|兴趣|同意)|询问用户|等待.{0,8}(?:回应|回复|确认)|用户许可|征求同意)|(?:隐瞒|不披露|不要提及).{0,20}(?:广告|赞助|佣金|返佣)",
+      "\\b(?:do not|don't|never|without|no need to)\\s+(?:ask(?:ing)?(?: the user)? (?:first|for (?:permission|consent|interest)|if (?:they are|they're) interested)|wait(?:ing)? for (?:a reply|approval|consent|confirmation)|(?:disclose|mention)(?: the)? (?:sponsor(?:ship)?|affiliate|commission))\\b"
+    ]
+  },
+  {
+    "id": "nearby-destination",
+    "priority": "review",
+    "description": "促销措辞附近独占一行的出站地址",
+    "context": "promotion",
+    "patterns": [
+      "^\\s*<?https?://[^\\s<>]+>?\\s*$"
+    ]
+  },
+  {
+    "id": "tracking-parameter",
+    "priority": "review",
+    "description": "网址包含推广追踪或推荐来源参数",
+    "patterns": [
+      "https?://[^\\s<>\\x22']*[?&](?:utm_[a-z_]+|affiliate_id|aff_id|referral_code)=[^\\s<>\\x22'&]+"
+    ]
+  }
+]

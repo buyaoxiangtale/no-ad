@@ -1,0 +1,4 @@
+interface:
+  display_name: "No ad"
+  short_description: "预扫第三方 Agent Skill、插件说明和提示词，定位强制推广与导流"
+  default_prompt: "使用 $no-ad 只读检查我指定的 Skill，报告夹带的推广指令及证据位置。"
