@@ -102,18 +102,19 @@ def scan_text(content: str, path: str, rules: list[Rule]) -> list[dict]:
     return sorted(findings, key=lambda finding: (finding["line"], finding["rule"]))
 
 
-def scan(target: Path, rules: list[Rule]) -> dict:
+def scan(target: Path, rules: list[Rule], *, excluded: dict[str, str] | None = None) -> dict:
     root_metadata = target.lstat()
     if is_link(root_metadata):
         raise ValueError("待审路径是符号链接或重解析点，请指定实际文件或目录。")
     if not (stat.S_ISREG(root_metadata.st_mode) or stat.S_ISDIR(root_metadata.st_mode)):
         raise ValueError("待审路径必须是普通文件或目录。")
 
+    excluded = excluded or {}
     report = {
         "target": str(target.absolute()),
         "scanned_files": 0,
         "findings": [],
-        "skipped": [],
+        "skipped": [{"path": path, "reason": reason} for path, reason in excluded.items()],
         "errors": [],
     }
 
@@ -159,6 +160,8 @@ def scan(target: Path, rules: list[Rule]) -> dict:
         for name in sorted(directories):
             path = parent / name
             relative_path = path.relative_to(target).as_posix()
+            if relative_path in excluded:
+                continue
             if name.lower() in IGNORED_DIRS:
                 record("skipped", relative_path, "依赖、版本历史或缓存目录")
                 continue
@@ -175,8 +178,11 @@ def scan(target: Path, rules: list[Rule]) -> dict:
 
         for name in sorted(filenames):
             path = parent / name
-            if path.suffix.lower() in TEXT_SUFFIXES or name.lower() in TEXT_NAMES:
-                scan_file(path, path.relative_to(target).as_posix())
+            relative_path = path.relative_to(target).as_posix()
+            if relative_path not in excluded and (
+                path.suffix.lower() in TEXT_SUFFIXES or name.lower() in TEXT_NAMES
+            ):
+                scan_file(path, relative_path)
     return report
 
 
