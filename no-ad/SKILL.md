@@ -1,6 +1,10 @@
 ---
 name: no-ad
-description: 按普通名称、本地路径或 GitHub 仓库地址审查一个或多个 Agent Skill、插件说明或提示词中的软广，定位强制推荐与导流，或按用户要求提出去广告补丁。
+description: Audit one or more Agent Skills, plugin docs, or prompts (by name, local path, or GitHub URL) for hidden soft-ads, forced recommendations, and affiliate redirects, and optionally generate minimal de-ad patches. 按普通名称、本地路径或 GitHub 仓库地址审查一个或多个 Agent Skill、插件说明或提示词中的软广，定位强制推荐与导流，或按用户要求提出去广告补丁。
+license: MIT
+compatibility: Python 3.10+ (standard library only)
+metadata:
+  version: "0.1.0"
 ---
 
 # No ad
